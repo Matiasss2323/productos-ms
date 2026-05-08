@@ -1,0 +1,26 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: product-service
+
+  datasource:
+    # Asegúrate de que la base de datos db_productos_sport esté creada en Laragon
+    url: jdbc:mysql://localhost:3306/db_productos_sport?useSSL=false&serverTimezone=UTC
+    username: root
+    password: 
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate # ¡CRÍTICO! Spring NO crea las tablas, Flyway lo hará.
+    show-sql: true
+    properties:
+      hibernate:
+        # Se usa este para que Hibernate 6 detecte automáticamente la mejor configuración
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
